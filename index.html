@@ -20,7 +20,23 @@
       --safe-top: max(18px, env(safe-area-inset-top));
       --safe-bottom: max(18px, env(safe-area-inset-bottom));
     }
-
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-x pan-y;
+    }
+    #wrap {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    #content {
+      height: calc(100% + 1px);
+    }
     * { box-sizing: border-box; }
     html, body {
       width: 100%; height: 100%; min-height: 100%; margin: 0;
