@@ -809,9 +809,9 @@
       HEART_IMAGE_URL: "./heart.png",
       VIDEO_URL: "./flower.mp4",
 
-      columns: 140,
-      maxAsciiCells: 7500,
-      fps: 20,
+      columns: 120,
+      maxAsciiCells: 4200,
+      fps: 60,
 
       // Начало затухания за это время до конца видео.
       fadeOutMs: 1800,
@@ -833,7 +833,7 @@
     const bloomCanvas = document.getElementById("asciiBloomCanvas");
     const bloomCtx = bloomCanvas.getContext("2d", { alpha: true });
 
-    const BLOOM_SCALE = 0.7;
+    const BLOOM_SCALE = 0.9;
     const sampleCanvas = document.createElement("canvas");
     const sampleCtx = sampleCanvas.getContext("2d", {
       willReadFrequently: true
