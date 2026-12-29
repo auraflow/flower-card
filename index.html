@@ -417,8 +417,8 @@
       bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
       left: max(18px, calc(env(safe-area-inset-left) + 12px));
 
-      border: 3px solid rgba(111, 24, 46, .95);
-      border-radius: 26px;
+      border: 3px solid rgba(105, 35, 51, .95);
+      border-radius: 19px;
 
       box-shadow:
         0 0 0 1px rgba(30, 8, 15, .95),
@@ -433,7 +433,7 @@
       content: "";
       position: absolute;
       inset: 7px;
-      border: 1px solid rgba(175, 63, 89, .75);
+      border: 1px solid rgba(133, 53, 69, .65);
       border-radius: 19px;
     }
 
@@ -441,82 +441,9 @@
     .flower-frame::after {
       content: "";
       position: absolute;
-      inset: 2px;
+      inset: 13px;
       border: 1px solid rgba(92, 35, 49, .38);
-      border-radius: 23px;
-    }
-
-    /* Gothic corner ornaments */
-    .frame-corner {
-      position: absolute;
-      z-index: 2;
-      width: 34px;
-      height: 34px;
-      border-color: rgba(157, 69, 83, .95);
-      border-style: solid;
-      border-width: 0;
-      filter: drop-shadow(0 0 4px rgba(112, 22, 42, .25));
-    }
-
-    .frame-corner::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border: 1px solid rgba(181, 91, 105, .78);
-      border-radius: 50%;
-    }
-
-    .frame-corner.top-left {
-      top: -3px;
-      left: -3px;
-      border-top-width: 4px;
-      border-left-width: 4px;
-      border-top-left-radius: 18px;
-    }
-
-    .frame-corner.top-left::after {
-      top: 8px;
-      left: 8px;
-    }
-
-    .frame-corner.top-right {
-      top: -3px;
-      right: -3px;
-      border-top-width: 4px;
-      border-right-width: 4px;
-      border-top-right-radius: 18px;
-    }
-
-    .frame-corner.top-right::after {
-      top: 8px;
-      right: 8px;
-    }
-
-    .frame-corner.bottom-left {
-      bottom: -3px;
-      left: -3px;
-      border-bottom-width: 4px;
-      border-left-width: 4px;
-      border-bottom-left-radius: 18px;
-    }
-
-    .frame-corner.bottom-left::after {
-      bottom: 8px;
-      left: 8px;
-    }
-
-    .frame-corner.bottom-right {
-      right: -3px;
-      bottom: -3px;
-      border-bottom-width: 4px;
-      border-right-width: 4px;
-      border-bottom-right-radius: 18px;
-    }
-
-    .frame-corner.bottom-right::after {
-      right: 8px;
-      bottom: 8px;
+      border-radius: 14px;
     }
 
     /* ASCII BLOOM */
