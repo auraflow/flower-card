@@ -392,8 +392,15 @@
       position: absolute;
       z-index: 1;
       pointer-events: none;
+
       inset: clamp(18px, 5.2vw, 76px) clamp(16px, 5vw, 76px);
-      border: 1px solid rgba(143, 43, 62, .58);
+
+      border: 1px solid rgba(143, 43, 62, .68);
+      border-radius: 20px;
+
+      box-shadow:
+        0 0 12px rgba(145, 0, 35, .10),
+        inset 0 0 18px rgba(145, 0, 35, .06);
     }
 
     .flower-frame::before {
@@ -401,12 +408,14 @@
       position: absolute;
       inset: 8px;
       border: 1px solid rgba(119, 43, 57, .34);
+      border-radius: 13px;
     }
 
     .flower-frame::after {
       content: "";
       position: absolute;
       inset: -7px;
+      border-radius: 23px;
       background:
         linear-gradient(#9B3148,#9B3148) left top/28px 1px no-repeat,
         linear-gradient(#9B3148,#9B3148) left top/1px 28px no-repeat,
@@ -753,8 +762,8 @@
     const CONFIG = {
       HEART_IMAGE_URL: "./heart.png",
       VIDEO_URL: "./flower.mp4",
-      columns: 220,
-      maxAsciiCells: 12000,
+      columns: 140,
+      maxAsciiCells: 7500,
       fps: 20,
       MESSAGE: {
         enabled: true,
@@ -809,7 +818,11 @@
     let waitingForVideo = false;
     let frameInterval = 1000 / 20;
 
-    const MAX_ASCII_CELLS = clamp(Number(CONFIG.maxAsciiCells) || 12000, 2400, 12000);
+    const MAX_ASCII_CELLS = clamp(
+      Number(CONFIG.maxAsciiCells) || 9000,
+      2400,
+      12000
+    );
     const messageCharacters = Array.from(CONFIG.MESSAGE.text || "");
 
     let messageTyping = false;
@@ -834,7 +847,12 @@
         rows = Math.max(12, Math.round((columns * CELL_W) / (CELL_H * screenAspect)));
       }
 
-      frameInterval = 1000 / (viewportWidth < 600 ? Math.min(targetFps, 16) : targetFps);
+      const isMobile = viewportWidth < 600;
+      frameInterval = 1000 / (
+        isMobile
+          ? Math.min(targetFps, 12)
+          : targetFps
+      );
 
       sampleCanvas.width = columns;
       sampleCanvas.height = rows;
