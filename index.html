@@ -1,14 +1,14 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#13090D">
-  <meta name="flower-card-build" content="26">
+  <meta name="flower-card-build" content="27">
   <meta name="description" content="A flower, transformed into living ASCII art.">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <title>A flower for you</title>
+
   <style>
     :root {
       color-scheme: dark;
@@ -26,8 +26,7 @@
       box-sizing: border-box;
     }
 
-    html,
-    body {
+    html, body {
       width: 100%;
       height: 100%;
       min-height: 100%;
@@ -44,10 +43,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button {
-      font: inherit;
-    }
-
     /* TELEGRAM STICKY MINI APP */
     #wrap {
       position: fixed;
@@ -59,13 +54,13 @@
       min-height: 100%;
     }
 
-    .mobile-body {
+    body.mobile-body {
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
     }
 
-    .mobile-wrap {
+    body.mobile-body #wrap {
       position: absolute;
       inset: 0;
       overflow-x: hidden;
@@ -74,12 +69,12 @@
       overscroll-behavior: none;
     }
 
-    .mobile-content {
+    body.mobile-body #content {
       height: calc(100% + 1px);
       min-height: calc(100% + 1px);
     }
 
-    /* Both scenes are fixed to the exact same viewport. Only opacity changes. */
+    /* SCENES */
     .scene {
       position: fixed;
       inset: 0;
@@ -88,7 +83,7 @@
       height: 100dvh;
       overflow: hidden;
       isolation: isolate;
-      transition: opacity .88s ease, visibility .88s ease;
+      transition: opacity .9s ease, visibility .9s ease;
     }
 
     /* INTRO */
@@ -109,7 +104,10 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.10) 0%, rgba(0,0,0,.34) 58%, rgba(0,0,0,.66) 100%);
+      background: radial-gradient(circle at 50% 50%,
+        rgba(0,0,0,.10) 0%,
+        rgba(0,0,0,.34) 58%,
+        rgba(0,0,0,.66) 100%);
       opacity: 0;
       animation: vignette-fade 1.4s ease .12s forwards;
       pointer-events: none;
@@ -219,8 +217,10 @@
       pointer-events: none;
       opacity: .9;
       background: radial-gradient(ellipse at 50% 49%,
-        rgba(222, 15, 58, .34) 0%, rgba(140, 5, 35, .22) 36%,
-        rgba(76, 0, 20, .10) 57%, transparent 74%);
+        rgba(222, 15, 58, .34) 0%,
+        rgba(140, 5, 35, .22) 36%,
+        rgba(76, 0, 20, .10) 57%,
+        transparent 74%);
       transform: scale(.94);
       transition: opacity .5s ease, transform .7s ease;
     }
@@ -269,7 +269,7 @@
       27% { transform: scale(1); }
     }
 
-    /* GOTHIC ASCII MATRIX */
+    /* MATRIX */
     .gothic-matrix {
       position: absolute;
       inset: 0;
@@ -296,7 +296,7 @@
       }
     }
 
-    /* TRANSITION */
+    /* TRANSITION FROM HEART */
     .transition-wash {
       position: absolute;
       inset: 0;
@@ -306,8 +306,10 @@
       opacity: 0;
       transform: scale(.96);
       background: radial-gradient(circle at 50% 50%,
-        rgba(255, 91, 119, .30) 0%, rgba(145, 7, 39, .50) 24%,
-        rgba(59, 5, 20, .82) 59%, rgba(18, 8, 12, .98) 100%);
+        rgba(255, 91, 119, .30) 0%,
+        rgba(145, 7, 39, .50) 24%,
+        rgba(59, 5, 20, .82) 59%,
+        rgba(18, 8, 12, .98) 100%);
       will-change: opacity, transform;
       transition: opacity .58s ease, transform .82s cubic-bezier(.16,.72,.18,1);
     }
@@ -329,15 +331,19 @@
 
     .transition-wash::before {
       background: radial-gradient(circle,
-        rgba(255, 132, 157, .30) 0%, rgba(222, 34, 76, .25) 24%,
-        rgba(133, 4, 36, .12) 48%, transparent 72%);
+        rgba(255, 132, 157, .30) 0%,
+        rgba(222, 34, 76, .25) 24%,
+        rgba(133, 4, 36, .12) 48%,
+        transparent 72%);
     }
 
     .transition-wash::after {
       width: 32vmin;
       border: 1px solid rgba(255, 151, 174, .52);
-      box-shadow: 0 0 13px rgba(255, 70, 112, .30),
-        0 0 34px rgba(191, 8, 55, .22), inset 0 0 24px rgba(224, 35, 78, .18);
+      box-shadow:
+        0 0 13px rgba(255, 70, 112, .30),
+        0 0 34px rgba(191, 8, 55, .22),
+        inset 0 0 24px rgba(224, 35, 78, .18);
     }
 
     .intro-screen.opening .transition-wash {
@@ -380,42 +386,57 @@
       background:
         radial-gradient(ellipse at 50% 48%, rgba(112,22,42,.16), transparent 68%),
         #12080C;
+      transition: opacity .9s ease, visibility .9s ease;
     }
 
     .experience.visible {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
+      pointer-events: none;
+    }
+
+    /* VIDEO ENDING FADE */
+    .experience.ending #asciiCanvas,
+    .experience.ending #asciiBloomCanvas,
+    .experience.ending .flower-frame,
+    .experience.ending .center-message {
+      opacity: 0 !important;
+      transition: opacity 1.8s ease !important;
     }
 
     .flower-frame {
       position: absolute;
-      z-index: 1;
+      z-index: 4;
       pointer-events: none;
 
-      inset: clamp(18px, 5.2vw, 76px) clamp(16px, 5vw, 76px);
+      /* Рамка с безопасными отступами от краёв экрана */
+      top: max(28px, calc(env(safe-area-inset-top) + 12px));
+      right: max(18px, calc(env(safe-area-inset-right) + 12px));
+      bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+      left: max(18px, calc(env(safe-area-inset-left) + 12px));
 
-      border: 1px solid rgba(143, 43, 62, .68);
-      border-radius: 20px;
-
+      border: 1px solid rgba(143, 43, 62, .72);
+      border-radius: 22px;
       box-shadow:
-        0 0 12px rgba(145, 0, 35, .10),
-        inset 0 0 18px rgba(145, 0, 35, .06);
+        0 0 12px rgba(145, 0, 35, .12),
+        inset 0 0 18px rgba(145, 0, 35, .07);
+      transition: opacity .9s ease;
     }
 
     .flower-frame::before {
       content: "";
       position: absolute;
-      inset: 8px;
+      inset: 7px;
       border: 1px solid rgba(119, 43, 57, .34);
-      border-radius: 13px;
+      border-radius: 15px;
     }
 
     .flower-frame::after {
       content: "";
       position: absolute;
-      inset: -7px;
-      border-radius: 23px;
+      inset: 2px;
+      border-radius: 19px;
+      pointer-events: none;
       background:
         linear-gradient(#9B3148,#9B3148) left top/28px 1px no-repeat,
         linear-gradient(#9B3148,#9B3148) left top/1px 28px no-repeat,
@@ -425,7 +446,7 @@
         linear-gradient(#9B3148,#9B3148) left bottom/1px 28px no-repeat,
         linear-gradient(#9B3148,#9B3148) right bottom/28px 1px no-repeat,
         linear-gradient(#9B3148,#9B3148) right bottom/1px 28px no-repeat;
-      opacity: .78;
+      opacity: .82;
     }
 
     #asciiBloomCanvas {
@@ -470,7 +491,7 @@
 
     .experience-ui {
       position: absolute;
-      z-index: 4;
+      z-index: 5;
       inset: 0;
       pointer-events: none;
       font-family: ui-sans-serif, system-ui, sans-serif;
@@ -491,7 +512,9 @@
       opacity: 0;
       visibility: hidden;
       background: radial-gradient(ellipse at center,
-        rgba(13, 3, 7, .74) 0%, rgba(13, 3, 7, .48) 46%, rgba(13, 3, 7, 0) 78%);
+        rgba(13, 3, 7, .74) 0%,
+        rgba(13, 3, 7, .48) 46%,
+        rgba(13, 3, 7, 0) 78%);
       transition: opacity .65s ease, visibility .65s ease;
     }
 
@@ -530,41 +553,6 @@
       50% { opacity: 0; }
     }
 
-    .bottom-tools {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: var(--safe-bottom);
-      display: flex;
-      align-items: end;
-      justify-content: center;
-      gap: 9px;
-      pointer-events: auto;
-    }
-
-    .control-button {
-      min-width: 42px;
-      min-height: 39px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 13px;
-      border: 1px solid rgba(139,42,61,.58);
-      border-radius: 999px;
-      background: rgba(30,10,16,.84);
-      color: #D0A0A8;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .06em;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .control-button:active {
-      background: rgba(72,10,24,.92);
-    }
-
     #sourceVideo {
       position: fixed;
       width: 1px;
@@ -573,33 +561,26 @@
       pointer-events: none;
     }
 
-    .quiet-note {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      white-space: nowrap;
-      border: 0;
-    }
-
     @media (max-width: 520px) {
       .heart-button {
         width: clamp(150px, 48vw, 188px);
       }
 
       .flower-frame {
-        inset: 28px 16px;
+        top: max(26px, calc(env(safe-area-inset-top) + 10px));
+        right: max(15px, calc(env(safe-area-inset-right) + 9px));
+        bottom: max(26px, calc(env(safe-area-inset-bottom) + 10px));
+        left: max(15px, calc(env(safe-area-inset-left) + 9px));
+        border-radius: 19px;
       }
 
       .flower-frame::before {
         inset: 6px;
+        border-radius: 13px;
       }
 
       .flower-frame::after {
-        inset: -5px;
+        border-radius: 16px;
       }
 
       #asciiBloomCanvas {
@@ -609,17 +590,6 @@
 
       .experience.visible #asciiBloomCanvas {
         opacity: .62;
-      }
-
-      .bottom-tools {
-        gap: 6px;
-      }
-
-      .control-button {
-        min-width: 39px;
-        min-height: 37px;
-        padding-inline: 10px;
-        font-size: 9px;
       }
     }
 
@@ -654,7 +624,8 @@
           <div class="transition-wash" aria-hidden="true"></div>
 
           <div class="intro-content">
-            <button class="heart-button" id="heartButton" type="button" aria-label="Потяни сердечко или нажми, чтобы открыть цветок">
+            <button class="heart-button" id="heartButton" type="button"
+              aria-label="Потяни сердечко или нажми, чтобы открыть цветок">
               <span class="heart-visual" id="heartVisual" aria-hidden="true">
                 <span class="heart-art">
                   <span class="heart-image-layer" id="heartImageLayer">
@@ -667,26 +638,21 @@
           </div>
         </section>
 
-        <section class="scene experience" id="experience" aria-label="Полноэкранный цветок в ASCII-графике">
+        <section class="scene experience" id="experience"
+          aria-label="Полноэкранный цветок в ASCII-графике">
           <div class="flower-frame" aria-hidden="true"></div>
           <canvas id="asciiBloomCanvas" aria-hidden="true"></canvas>
           <canvas id="asciiCanvas" aria-label="Цветок в ASCII-графике"></canvas>
 
           <div class="experience-ui">
             <div class="center-message" id="centerMessage" aria-live="polite" aria-atomic="true">
-              <span class="center-message-text" id="centerMessageText"></span><span class="message-cursor" id="messageCursor" aria-hidden="true">▍</span>
-            </div>
-
-            <div class="bottom-tools">
-              <button class="control-button" id="playButton" type="button" aria-label="Пауза">Ⅱ</button>
-              <button class="control-button" id="replayButton" type="button" aria-label="Сначала">↻</button>
-              <button class="control-button" id="backButton" type="button" aria-label="Назад к сердцу">♡</button>
+              <span class="center-message-text" id="centerMessageText"></span><span
+                class="message-cursor" id="messageCursor" aria-hidden="true">▍</span>
             </div>
           </div>
         </section>
       </main>
 
-      <!-- Put flower.mp4 beside index.html. Use MP4/H.264 for widest browser support. -->
       <video id="sourceVideo" playsinline muted preload="auto" aria-hidden="true"></video>
     </div>
   </div>
@@ -702,11 +668,7 @@
       tg.ready();
 
       const desktopPlatforms = [
-        "macos",
-        "tdesktop",
-        "weba",
-        "web",
-        "webk"
+        "macos", "tdesktop", "weba", "web", "webk"
       ];
 
       const isMobileTelegram = !desktopPlatforms.includes(tg.platform);
@@ -717,7 +679,6 @@
         document.getElementById("content")?.classList.add("mobile-content");
       }
 
-      // Сначала отключаем вертикальные свайпы по содержимому.
       if (
         typeof tg.disableVerticalSwipes === "function" &&
         typeof tg.isVersionAtLeast === "function" &&
@@ -726,10 +687,8 @@
         tg.disableVerticalSwipes();
       }
 
-      // Раскрываем Mini App.
       tg.expand();
 
-      // Запрашиваем настоящий полноэкранный режим.
       if (
         typeof tg.requestFullscreen === "function" &&
         typeof tg.isVersionAtLeast === "function" &&
@@ -757,14 +716,19 @@
     })();
 
     /* ==========================================================
-       НАСТРОЙКИ ОТКРЫТКИ
+       CONFIGURATION
        ========================================================== */
     const CONFIG = {
       HEART_IMAGE_URL: "./heart.png",
       VIDEO_URL: "./flower.mp4",
+
       columns: 140,
       maxAsciiCells: 7500,
       fps: 20,
+
+      // Начало затухания за это время до конца видео.
+      fadeOutMs: 1800,
+
       MESSAGE: {
         enabled: true,
         text: "Это маленький знак внимания — для тебя.",
@@ -774,7 +738,9 @@
     };
 
     const video = document.getElementById("sourceVideo");
-    video.loop = true;
+
+    // Зацикливание отключено: видео должно завершиться самостоятельно.
+    video.loop = false;
 
     const canvas = document.getElementById("asciiCanvas");
     const ctx = canvas.getContext("2d", { alpha: true });
@@ -789,9 +755,6 @@
     const introScreen = document.getElementById("introScreen");
     const experience = document.getElementById("experience");
     const heartButton = document.getElementById("heartButton");
-    const playButton = document.getElementById("playButton");
-    const replayButton = document.getElementById("replayButton");
-    const backButton = document.getElementById("backButton");
     const centerMessage = document.getElementById("centerMessage");
     const centerMessageText = document.getElementById("centerMessageText");
 
@@ -816,13 +779,19 @@
     let playing = false;
     let hasVideo = false;
     let waitingForVideo = false;
+    let ending = false;
+    let endingTimer = 0;
+    let openingTimer = 0;
+    let playbackStarting = false;
     let frameInterval = 1000 / 20;
 
     const MAX_ASCII_CELLS = clamp(
-      Number(CONFIG.maxAsciiCells) || 9000,
+      Number(CONFIG.maxAsciiCells) || 7500,
       2400,
       12000
     );
+
+    const targetFps = clamp(Number(CONFIG.fps) || 20, 8, 24);
     const messageCharacters = Array.from(CONFIG.MESSAGE.text || "");
 
     let messageTyping = false;
@@ -831,8 +800,9 @@
     let messageDelayRemaining = 0;
     let lastMessageFrame = 0;
 
-    const targetFps = clamp(Number(CONFIG.fps) || 20, 8, 24);
-
+    /* ==========================================================
+       ASCII VIDEO RENDERER
+       ========================================================== */
     function updateCanvasSize() {
       const viewportWidth = Math.max(1, window.innerWidth);
       const viewportHeight = Math.max(1, window.innerHeight);
@@ -840,17 +810,25 @@
 
       const requestedColumns = clamp(Number(CONFIG.columns) || 125, 48, 220);
       columns = requestedColumns;
-      rows = Math.max(12, Math.round((columns * CELL_W) / (CELL_H * screenAspect)));
+
+      rows = Math.max(
+        12,
+        Math.round((columns * CELL_W) / (CELL_H * screenAspect))
+      );
 
       while (columns > 48 && columns * rows > MAX_ASCII_CELLS) {
         columns -= 1;
-        rows = Math.max(12, Math.round((columns * CELL_W) / (CELL_H * screenAspect)));
+        rows = Math.max(
+          12,
+          Math.round((columns * CELL_W) / (CELL_H * screenAspect))
+        );
       }
 
       const isMobile = viewportWidth < 600;
+
       frameInterval = 1000 / (
         isMobile
-          ? Math.min(targetFps, 12)
+          ? Math.min(targetFps, 10)
           : targetFps
       );
 
@@ -863,9 +841,11 @@
       bloomCanvas.width = Math.max(1, Math.round(canvas.width * BLOOM_SCALE));
       bloomCanvas.height = Math.max(1, Math.round(canvas.height * BLOOM_SCALE));
 
-      console.info(`ASCII grid: requested ${requestedColumns}, effective ${columns} × ${rows} (${columns * rows} cells; budget ${MAX_ASCII_CELLS}).`);
+      console.info(
+        `ASCII grid: ${columns} × ${rows} (${columns * rows} cells).`
+      );
 
-      if (hasVideo) drawFrame();
+      if (hasVideo && !ending) drawFrame();
     }
 
     function sampleVideoCover() {
@@ -887,16 +867,27 @@
         sy = (sourceHeight - sh) / 2;
       }
 
-      sampleCtx.drawImage(video, sx, sy, sw, sh, 0, 0, columns, rows);
+      sampleCtx.drawImage(
+        video,
+        sx, sy, sw, sh,
+        0, 0, columns, rows
+      );
     }
 
     function drawFrame() {
-      if (!video.videoWidth || !video.videoHeight || !canvas.width) return;
+      if (
+        !video.videoWidth ||
+        !video.videoHeight ||
+        !canvas.width ||
+        ending
+      ) return;
 
       try {
         sampleVideoCover();
 
-        const pixels = sampleCtx.getImageData(0, 0, columns, rows).data;
+        const pixels = sampleCtx.getImageData(
+          0, 0, columns, rows
+        ).data;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.font = `${FONT_SIZE}px "Courier New", monospace`;
@@ -909,6 +900,7 @@
 
           const flushRun = () => {
             if (!run) return;
+
             ctx.fillStyle = PALETTE_CSS[runPalette];
             ctx.fillText(run, runStart * CELL_W, y * CELL_H);
             run = "";
@@ -940,7 +932,9 @@
 
             const paletteIndex = Math.min(
               RED_PALETTE.length - 1,
-              Math.floor(enhanced / 255 * (RED_PALETTE.length - 1) + .5)
+              Math.floor(
+                enhanced / 255 * (RED_PALETTE.length - 1) + .5
+              )
             );
 
             if (paletteIndex !== runPalette) {
@@ -955,24 +949,39 @@
           flushRun();
         }
 
-        bloomCtx.clearRect(0, 0, bloomCanvas.width, bloomCanvas.height);
-        bloomCtx.drawImage(canvas, 0, 0, bloomCanvas.width, bloomCanvas.height);
+        bloomCtx.clearRect(
+          0, 0, bloomCanvas.width, bloomCanvas.height
+        );
+
+        bloomCtx.drawImage(
+          canvas,
+          0, 0,
+          bloomCanvas.width,
+          bloomCanvas.height
+        );
       } catch (error) {
         console.warn("ASCII frame could not be rendered.", error);
       }
     }
 
+    /* ==========================================================
+       CENTER MESSAGE
+       ========================================================== */
     function resetCenterMessage() {
       messageIndex = 0;
       messageProgress = 0;
-      messageDelayRemaining = Math.max(0, Number(CONFIG.MESSAGE.delayMs) || 0);
+      messageDelayRemaining = Math.max(
+        0,
+        Number(CONFIG.MESSAGE.delayMs) || 0
+      );
+
       lastMessageFrame = 0;
-      messageTyping = Boolean(CONFIG.MESSAGE.enabled && messageCharacters.length);
+      messageTyping = Boolean(
+        CONFIG.MESSAGE.enabled && messageCharacters.length
+      );
 
       centerMessageText.textContent = "";
       centerMessage.classList.remove("visible", "complete");
-
-      if (!messageTyping) centerMessage.classList.remove("visible");
     }
 
     function updateCenterMessage(now) {
@@ -983,7 +992,11 @@
         return;
       }
 
-      const dt = Math.min(Math.max(0, now - lastMessageFrame), 80);
+      const dt = Math.min(
+        Math.max(0, now - lastMessageFrame),
+        80
+      );
+
       lastMessageFrame = now;
 
       if (messageDelayRemaining > 0) {
@@ -996,15 +1009,24 @@
         return;
       }
 
-      const speed = clamp(Number(CONFIG.MESSAGE.charsPerSecond) || 23, 1, 90);
+      const speed = clamp(
+        Number(CONFIG.MESSAGE.charsPerSecond) || 23,
+        1,
+        90
+      );
 
       messageProgress += dt * speed / 1000;
 
-      const nextIndex = Math.min(messageCharacters.length, Math.floor(messageProgress));
+      const nextIndex = Math.min(
+        messageCharacters.length,
+        Math.floor(messageProgress)
+      );
 
       if (nextIndex > messageIndex) {
         messageIndex = nextIndex;
-        centerMessageText.textContent = messageCharacters.slice(0, messageIndex).join("");
+
+        centerMessageText.textContent =
+          messageCharacters.slice(0, messageIndex).join("");
       }
 
       if (messageIndex >= messageCharacters.length) {
@@ -1013,24 +1035,136 @@
       }
     }
 
+    /* ==========================================================
+       VIDEO ENDING — FADE OUT AND RETURN TO HEART
+       ========================================================== */
+    function beginVideoEnding() {
+      if (ending || !playing) return;
+
+      ending = true;
+
+      console.info("Video ending: starting fade-out.");
+
+      // Прекращаем тяжёлую ASCII-отрисовку во время затухания.
+      window.clearTimeout(renderTimer);
+      renderTimer = 0;
+
+      // CSS плавно погасит видео, Bloom, рамку и сообщение.
+      experience.classList.add("ending");
+
+      const fadeDuration = Math.max(
+        500,
+        Number(CONFIG.fadeOutMs) || 1800
+      );
+
+      endingTimer = window.setTimeout(
+        returnToHeart,
+        fadeDuration + 180
+      );
+    }
+
+    function returnToHeart() {
+      window.clearTimeout(endingTimer);
+      window.clearTimeout(renderTimer);
+      window.clearTimeout(openingTimer);
+
+      endingTimer = 0;
+      renderTimer = 0;
+      openingTimer = 0;
+
+      video.pause();
+
+      try {
+        video.currentTime = 0;
+      } catch (error) {
+        console.warn("Could not reset video position.", error);
+      }
+
+      playing = false;
+      ending = false;
+      playbackStarting = false;
+
+      messageTyping = false;
+      messageIndex = 0;
+      messageProgress = 0;
+      messageDelayRemaining = 0;
+      lastMessageFrame = 0;
+
+      centerMessageText.textContent = "";
+      centerMessage.classList.remove("visible", "complete");
+
+      // Сначала возвращаем обе сцены в исходное состояние.
+      experience.classList.remove("ending", "visible");
+      introScreen.classList.remove("opening", "leaving");
+
+      // Сбрасываем холст, чтобы не оставался последний кадр.
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      bloomCtx.clearRect(
+        0, 0, bloomCanvas.width, bloomCanvas.height
+      );
+
+      resetDeformation();
+
+      // Matrix снова появляется уже после начала перехода к сердцу.
+      window.setTimeout(() => {
+        if (!playing && !document.hidden) {
+          startGothicMatrix();
+        }
+      }, 450);
+
+      console.info("Flower card returned to heart.");
+    }
+
+    function checkVideoEnding() {
+      if (!playing || ending) return;
+
+      const duration = video.duration;
+      const currentTime = video.currentTime;
+
+      if (
+        Number.isFinite(duration) &&
+        duration > 0 &&
+        currentTime >= 0
+      ) {
+        const remainingMs = (duration - currentTime) * 1000;
+
+        if (remainingMs <= CONFIG.fadeOutMs) {
+          beginVideoEnding();
+        }
+      }
+    }
+
+    /* ==========================================================
+       VIDEO RENDER LOOP
+       ========================================================== */
     function renderLoop() {
-      if (!playing || document.hidden) return;
+      if (!playing || ending || document.hidden) return;
+
+      checkVideoEnding();
+
+      if (ending) return;
 
       updateCenterMessage(performance.now());
       drawFrame();
 
-      renderTimer = window.setTimeout(renderLoop, frameInterval);
+      renderTimer = window.setTimeout(
+        renderLoop,
+        frameInterval
+      );
     }
 
-    let openingTimer = 0;
-    let playbackStarting = false;
-
-    async function startPlayback(options = {}) {
-      if (playing) return true;
+    /* ==========================================================
+       START PLAYBACK
+       ========================================================== */
+    async function startPlayback() {
+      if (playing || ending) return true;
       if (playbackStarting) return false;
 
       if (!hasVideo) {
-        if (!video.error && video.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) {
+        if (
+          !video.error &&
+          video.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE
+        ) {
           waitingForVideo = true;
         }
 
@@ -1040,11 +1174,15 @@
       playbackStarting = true;
 
       try {
+        // Каждый запуск начинается с первого кадра.
+        video.currentTime = 0;
+
         const playPromise = video.play();
 
         window.clearTimeout(openingTimer);
 
         introScreen.classList.add("opening");
+        experience.classList.remove("ending");
         experience.classList.add("visible");
 
         openingTimer = window.setTimeout(() => {
@@ -1055,19 +1193,19 @@
         await playPromise;
 
         playing = true;
-        playButton.textContent = "Ⅱ";
+        ending = false;
 
-        if (options.resetMessage !== false) {
-          resetCenterMessage();
-        } else {
-          lastMessageFrame = 0;
-        }
+        resetCenterMessage();
 
         window.clearTimeout(renderTimer);
+
         drawFrame();
 
         if (!document.hidden) {
-          renderTimer = window.setTimeout(renderLoop, frameInterval);
+          renderTimer = window.setTimeout(
+            renderLoop,
+            frameInterval
+          );
         }
 
         return true;
@@ -1075,7 +1213,7 @@
         window.clearTimeout(openingTimer);
 
         introScreen.classList.remove("opening", "leaving");
-        experience.classList.remove("visible");
+        experience.classList.remove("visible", "ending");
 
         startGothicMatrix();
 
@@ -1086,18 +1224,9 @@
       }
     }
 
-    function pausePlayback() {
-      video.pause();
-      playing = false;
-      lastMessageFrame = 0;
-
-      window.clearTimeout(renderTimer);
-
-      playButton.textContent = "▶";
-      drawFrame();
-    }
-
-    /* HEART IMAGE SETUP */
+    /* ==========================================================
+       HEART IMAGE SETUP
+       ========================================================== */
     const heartVisual = document.getElementById("heartVisual");
     const heartImageLayer = document.getElementById("heartImageLayer");
     const heartImage = document.getElementById("heartImage");
@@ -1105,15 +1234,18 @@
     const heartAsciiCtx = heartAsciiCanvas.getContext("2d", { alpha: true });
 
     const heartSampleCanvas = document.createElement("canvas");
-    const heartSampleCtx = heartSampleCanvas.getContext("2d", { willReadFrequently: true });
+    const heartSampleCtx = heartSampleCanvas.getContext(
+      "2d",
+      { willReadFrequently: true }
+    );
 
     const HEART_ASCII_COLUMNS = 74;
     const HEART_ASCII_CHARS = " .,:;irsXA253hMHGS#9B&@";
 
     const HEART_ASCII_PALETTE = [
       [126, 3, 27], [158, 4, 37], [188, 6, 49], [216, 10, 65],
-      [239, 19, 86], [255, 37, 112], [255, 76, 148], [255, 128, 181],
-      [255, 183, 213], [255, 226, 240]
+      [239, 19, 86], [255, 37, 112], [255, 76, 148],
+      [255, 128, 181], [255, 183, 213], [255, 226, 240]
     ];
 
     function drawHeartAsAscii() {
@@ -1121,31 +1253,41 @@
 
       const aspect = heartImage.naturalWidth / heartImage.naturalHeight;
       const cols = HEART_ASCII_COLUMNS;
-      const rows = Math.max(12, Math.round(cols / aspect));
+      const heartRows = Math.max(12, Math.round(cols / aspect));
 
       heartSampleCanvas.width = cols;
-      heartSampleCanvas.height = rows;
+      heartSampleCanvas.height = heartRows;
 
       heartAsciiCanvas.width = cols * 10;
-      heartAsciiCanvas.height = rows * 10;
+      heartAsciiCanvas.height = heartRows * 10;
 
-      heartSampleCtx.clearRect(0, 0, cols, rows);
-      heartSampleCtx.drawImage(heartImage, 0, 0, cols, rows);
+      heartSampleCtx.clearRect(0, 0, cols, heartRows);
+      heartSampleCtx.drawImage(
+        heartImage, 0, 0, cols, heartRows
+      );
 
       let pixels;
 
       try {
-        pixels = heartSampleCtx.getImageData(0, 0, cols, rows).data;
+        pixels = heartSampleCtx.getImageData(
+          0, 0, cols, heartRows
+        ).data;
       } catch (error) {
-        console.warn("Heart PNG cannot be sampled for ASCII rendering (possibly cross-origin).", error);
+        console.warn(
+          "Heart PNG cannot be sampled for ASCII rendering.",
+          error
+        );
         return;
       }
 
-      heartAsciiCtx.clearRect(0, 0, heartAsciiCanvas.width, heartAsciiCanvas.height);
+      heartAsciiCtx.clearRect(
+        0, 0, heartAsciiCanvas.width, heartAsciiCanvas.height
+      );
+
       heartAsciiCtx.font = '10px "Courier New", monospace';
       heartAsciiCtx.textBaseline = "top";
 
-      for (let y = 0; y < rows; y++) {
+      for (let y = 0; y < heartRows; y++) {
         for (let x = 0; x < cols; x++) {
           const i = (y * cols + x) * 4;
           const alpha = pixels[i + 3] / 255;
@@ -1162,7 +1304,9 @@
 
           const ci = Math.min(
             HEART_ASCII_CHARS.length - 1,
-            Math.floor((value / 255) * (HEART_ASCII_CHARS.length - 1))
+            Math.floor(
+              (value / 255) * (HEART_ASCII_CHARS.length - 1)
+            )
           );
 
           const ch = HEART_ASCII_CHARS[ci];
@@ -1171,13 +1315,17 @@
 
           const toneIndex = Math.min(
             HEART_ASCII_PALETTE.length - 1,
-            Math.floor((value / 255) * (HEART_ASCII_PALETTE.length - 1) + .5)
+            Math.floor(
+              (value / 255) * (HEART_ASCII_PALETTE.length - 1) + .5
+            )
           );
 
           const [r, g, b] = HEART_ASCII_PALETTE[toneIndex];
           const opacity = Math.min(.99, alpha * (.78 + value / 1200));
 
-          heartAsciiCtx.fillStyle = `rgba(${r},${g},${b},${opacity})`;
+          heartAsciiCtx.fillStyle =
+            `rgba(${r},${g},${b},${opacity})`;
+
           heartAsciiCtx.fillText(ch, x * 10, y * 10);
         }
       }
@@ -1192,7 +1340,7 @@
     function setHeartImage(source) {
       if (!source) {
         heartImage.hidden = true;
-        console.warn("Heart image URL is empty. Set CONFIG.HEART_IMAGE_URL.");
+        console.warn("Heart image URL is empty.");
         return;
       }
 
@@ -1201,22 +1349,37 @@
       const resolved = resolveAssetUrl(source);
 
       heartImage.addEventListener("load", () => {
-        console.info("Heart image loaded:", resolved, `${heartImage.naturalWidth}×${heartImage.naturalHeight}`);
+        console.info(
+          "Heart image loaded:",
+          resolved,
+          `${heartImage.naturalWidth}×${heartImage.naturalHeight}`
+        );
+
         drawHeartAsAscii();
       }, { once: true });
 
       heartImage.addEventListener("error", () => {
-        console.error("Heart image could not be loaded:", resolved,
-          "Put heart.png beside index.html or use a direct image URL that allows access.");
+        console.error(
+          "Heart image could not be loaded:",
+          resolved,
+          "Put heart.png beside index.html."
+        );
       }, { once: true });
 
       heartImage.src = resolved;
     }
 
     setHeartImage(CONFIG.HEART_IMAGE_URL);
-    window.addEventListener("resize", drawHeartAsAscii, { passive: true });
 
-    /* GOTHIC ASCII MATRIX */
+    window.addEventListener(
+      "resize",
+      drawHeartAsAscii,
+      { passive: true }
+    );
+
+    /* ==========================================================
+       GOTHIC ASCII MATRIX
+       ========================================================== */
     const matrixCanvas = document.getElementById("gothicMatrixCanvas");
     const matrixCtx = matrixCanvas.getContext("2d", { alpha: true });
 
@@ -1266,13 +1429,19 @@
       min + Math.random() * (max - min);
 
     const randomSymbol = () =>
-      MATRIX.symbols[Math.floor(Math.random() * MATRIX.symbols.length)];
+      MATRIX.symbols[
+        Math.floor(Math.random() * MATRIX.symbols.length)
+      ];
 
     const randomColor = () =>
-      MATRIX.colors[Math.floor(Math.random() * MATRIX.colors.length)];
+      MATRIX.colors[
+        Math.floor(Math.random() * MATRIX.colors.length)
+      ];
 
     function createMatrixColumn(x, initial = false) {
-      const trail = Math.round(randomBetween(MATRIX.minTrail, MATRIX.maxTrail));
+      const trail = Math.round(
+        randomBetween(MATRIX.minTrail, MATRIX.maxTrail)
+      );
 
       return {
         x,
@@ -1310,7 +1479,9 @@
       matrixCanvas.style.width = `${width}px`;
       matrixCanvas.style.height = `${height}px`;
 
-      matrixCtx.setTransform(matrixDpr, 0, 0, matrixDpr, 0, 0);
+      matrixCtx.setTransform(
+        matrixDpr, 0, 0, matrixDpr, 0, 0
+      );
 
       const count = Math.min(
         MATRIX.maxColumns,
@@ -1342,16 +1513,20 @@
         stream.y += stream.speed * dt;
 
         if (Math.random() < MATRIX.mutationChance) {
-          const index = Math.floor(Math.random() * stream.symbols.length);
+          const index = Math.floor(
+            Math.random() * stream.symbols.length
+          );
+
           stream.symbols[index] = randomSymbol();
         }
 
         for (let i = 0; i < stream.trail; i++) {
           const y = stream.y - i * stream.size;
 
-          if (y < -stream.size || y > matrixHeight + stream.size) {
-            continue;
-          }
+          if (
+            y < -stream.size ||
+            y > matrixHeight + stream.size
+          ) continue;
 
           const progress = i / stream.trail;
           const brightness = Math.pow(1 - progress, 1.7);
@@ -1360,13 +1535,16 @@
 
           const colorIndex = Math.min(
             MATRIX.colors.length - 1,
-            Math.floor((1 - progress) * (MATRIX.colors.length - 1))
+            Math.floor(
+              (1 - progress) * (MATRIX.colors.length - 1)
+            )
           );
 
           matrixCtx.globalAlpha = alpha;
           matrixCtx.fillStyle = MATRIX.colors[colorIndex];
 
-          matrixCtx.font = `${stream.size}px "Courier New", monospace`;
+          matrixCtx.font =
+            `${stream.size}px "Courier New", monospace`;
 
           if (i < 2) {
             matrixCtx.shadowColor = stream.color;
@@ -1381,8 +1559,14 @@
         matrixCtx.shadowBlur = 0;
         matrixCtx.globalAlpha = 1;
 
-        if (stream.y - stream.trail * stream.size > matrixHeight + 20) {
-          Object.assign(stream, createMatrixColumn(stream.x));
+        if (
+          stream.y - stream.trail * stream.size >
+          matrixHeight + 20
+        ) {
+          Object.assign(
+            stream,
+            createMatrixColumn(stream.x)
+          );
         }
       }
 
@@ -1400,13 +1584,19 @@
         matrixLastFrame = now;
       }
 
-      const elapsed = Math.min(now - matrixLastFrame, 80);
+      const elapsed = Math.min(
+        now - matrixLastFrame,
+        80
+      );
 
       matrixLastFrame = now;
       matrixAccumulator += elapsed;
 
       if (matrixAccumulator >= MATRIX_INTERVAL) {
-        const dt = Math.min(matrixAccumulator / 1000, 0.08);
+        const dt = Math.min(
+          matrixAccumulator / 1000,
+          0.08
+        );
 
         matrixAccumulator = 0;
         drawGothicMatrix(dt);
@@ -1442,7 +1632,9 @@
 
       introScreen.classList.remove("matrix-active");
 
-      matrixCtx.clearRect(0, 0, matrixWidth, matrixHeight);
+      matrixCtx.clearRect(
+        0, 0, matrixWidth, matrixHeight
+      );
     }
 
     resizeGothicMatrix();
@@ -1451,7 +1643,9 @@
       requestAnimationFrame(startGothicMatrix);
     });
 
-    /* HEART INTERACTION */
+    /* ==========================================================
+       HEART INTERACTION — DRAG AND TAP
+       ========================================================== */
     let isHeartHeld = false;
     let pointerStart = null;
     let pointerDragged = false;
@@ -1474,13 +1668,21 @@
       const y = pullCurrent.y;
 
       const distance = Math.hypot(x, y);
-      const strength = clamp(distance / MAX_HEART_OFFSET, 0, 1);
-      const angle = distance > 0.01 ? Math.atan2(y, x) : 0;
+      const strength = clamp(
+        distance / MAX_HEART_OFFSET,
+        0,
+        1
+      );
+
+      const angle = distance > 0.01
+        ? Math.atan2(y, x)
+        : 0;
 
       const stretch = 1 + 0.034 * strength;
       const squash = 1 - 0.027 * strength;
 
-      heartVisual.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+      heartVisual.style.transform =
+        `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
 
       heartImageLayer.style.transform =
         `rotate(${angle}rad) scaleX(${stretch}) scaleY(${squash}) rotate(${-angle}rad)`;
@@ -1581,7 +1783,10 @@
     });
 
     heartButton.addEventListener("pointermove", (event) => {
-      if (!pointerStart || event.pointerId !== pointerStart.id) return;
+      if (
+        !pointerStart ||
+        event.pointerId !== pointerStart.id
+      ) return;
 
       const dx = event.clientX - pointerStart.x;
       const dy = event.clientY - pointerStart.y;
@@ -1596,7 +1801,10 @@
     });
 
     function finishGesture(event, cancelled = false) {
-      if (!pointerStart || (event && event.pointerId !== pointerStart.id)) return;
+      if (
+        !pointerStart ||
+        (event && event.pointerId !== pointerStart.id)
+      ) return;
 
       const wasDrag = pointerDragged;
 
@@ -1610,15 +1818,22 @@
       }
     }
 
-    heartButton.addEventListener("pointerup", (event) => finishGesture(event));
+    heartButton.addEventListener(
+      "pointerup",
+      event => finishGesture(event)
+    );
 
-    heartButton.addEventListener("pointercancel", (event) => {
-      finishGesture(event, true);
-    });
+    heartButton.addEventListener(
+      "pointercancel",
+      event => finishGesture(event, true)
+    );
 
     heartButton.addEventListener("lostpointercapture", () => {
       if (pointerStart) {
-        finishGesture({ pointerId: pointerStart.id }, true);
+        finishGesture(
+          { pointerId: pointerStart.id },
+          true
+        );
       }
     });
 
@@ -1628,56 +1843,20 @@
       }
     });
 
-    playButton.addEventListener("click", () => {
-      if (!hasVideo) return;
+    /* ==========================================================
+       RESIZE AND VISIBILITY
+       ========================================================== */
+    window.addEventListener(
+      "resize",
+      updateCanvasSize,
+      { passive: true }
+    );
 
-      if (playing) {
-        pausePlayback();
-      } else {
-        if (video.ended) video.currentTime = 0;
-        startPlayback({ resetMessage: false });
-      }
-    });
-
-    replayButton.addEventListener("click", async () => {
-      if (!hasVideo) return;
-
-      video.currentTime = 0;
-      await startPlayback();
-    });
-
-    backButton.addEventListener("click", () => {
-      video.pause();
-
-      playing = false;
-
-      window.clearTimeout(renderTimer);
-
-      video.currentTime = 0;
-
-      window.clearTimeout(openingTimer);
-
-      experience.classList.remove("visible");
-
-      introScreen.classList.remove("opening", "leaving");
-
-      playbackStarting = false;
-
-      startGothicMatrix();
-
-      centerMessage.classList.remove("visible", "complete");
-      centerMessageText.textContent = "";
-
-      messageTyping = false;
-      lastMessageFrame = 0;
-
-      playButton.textContent = "▶";
-
-      resetDeformation();
-    });
-
-    window.addEventListener("resize", updateCanvasSize, { passive: true });
-    window.addEventListener("resize", resizeGothicMatrix, { passive: true });
+    window.addEventListener(
+      "resize",
+      resizeGothicMatrix,
+      { passive: true }
+    );
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
@@ -1696,14 +1875,21 @@
         matrixFrame = requestAnimationFrame(gothicMatrixLoop);
       }
 
-      if (playing) {
+      if (playing && !ending) {
         drawFrame();
 
         window.clearTimeout(renderTimer);
-        renderTimer = window.setTimeout(renderLoop, frameInterval);
+
+        renderTimer = window.setTimeout(
+          renderLoop,
+          frameInterval
+        );
       }
     });
 
+    /* ==========================================================
+       VIDEO EVENTS
+       ========================================================== */
     video.addEventListener("loadedmetadata", () => {
       updateCanvasSize();
     });
@@ -1720,13 +1906,17 @@
       }
     });
 
-    video.addEventListener("ended", () => {
-      video.currentTime = 0;
+    // Основной механизм запуска затухания — контроль времени видео.
+    video.addEventListener("timeupdate", () => {
+      checkVideoEnding();
+    });
 
-      if (playing) {
-        video.play().catch(error => {
-          console.warn("Video loop restart failed.", error);
-        });
+    // Резервный механизм: если timeupdate не успел сработать.
+    video.addEventListener("ended", () => {
+      if (playing && !ending) {
+        beginVideoEnding();
+      } else if (!playing) {
+        returnToHeart();
       }
     });
 
@@ -1743,18 +1933,27 @@
         mediaErrorCode: mediaError ? mediaError.code : "unknown",
         networkState: video.networkState,
         readyState: video.readyState,
-        hint: "Проверьте, что flower.mp4 загружен в ту же папку GitHub Pages, что и index.html; имя файла чувствительно к регистру."
+        hint: "Проверьте, что flower.mp4 находится в той же папке GitHub Pages, что и index.html."
       });
     });
 
+    /* ==========================================================
+       INITIALIZATION
+       ========================================================== */
     updateCanvasSize();
 
-    const videoUrl = new URL(CONFIG.VIDEO_URL, window.location.href);
+    const videoUrl = new URL(
+      CONFIG.VIDEO_URL,
+      window.location.href
+    );
 
     video.src = videoUrl.href;
     video.load();
 
-    console.info("Flower card build: 26 — Telegram Sticky Mini App + fullscreen");
+    console.info(
+      "Flower card build: 27 — automatic fade-out and return to heart"
+    );
+
     console.info("Flower video URL:", video.src);
   </script>
 </body>
