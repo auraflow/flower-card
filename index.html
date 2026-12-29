@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#13090D">
-  <meta name="flower-card-build" content="28">
+  <meta name="flower-card-build" content="29">
   <meta name="description" content="A flower, transformed into living ASCII art.">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <title>A flower for you</title>
@@ -399,51 +399,10 @@
     /* VIDEO ENDING FADE */
     .experience.ending #asciiCanvas,
     .experience.ending #asciiBloomCanvas,
-    .experience.ending .flower-frame,
     .experience.ending .center-message,
     .experience.ending .bottom-tools {
       opacity: 0 !important;
       transition: opacity 1.8s ease !important;
-    }
-
-    /* GOTHIC VIDEO FRAME */
-    .flower-frame {
-      position: absolute;
-      z-index: 4;
-      pointer-events: none;
-
-      top: max(28px, calc(env(safe-area-inset-top) + 12px));
-      right: max(18px, calc(env(safe-area-inset-right) + 12px));
-      bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
-      left: max(18px, calc(env(safe-area-inset-left) + 12px));
-
-      border: 3px solid rgba(105, 35, 51, .95);
-      border-radius: 19px;
-
-      box-shadow:
-        0 0 0 1px rgba(30, 8, 15, .95),
-        inset 0 0 0 1px rgba(170, 72, 87, .28),
-        0 0 16px rgba(70, 0, 20, .18);
-
-      transition: opacity .9s ease;
-    }
-
-    /* Inner contour */
-    .flower-frame::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid rgba(133, 53, 69, .65);
-      border-radius: 19px;
-    }
-
-    /* Decorative inner contour */
-    .flower-frame::after {
-      content: "";
-      position: absolute;
-      inset: 13px;
-      border: 1px solid rgba(92, 35, 49, .38);
-      border-radius: 14px;
     }
 
     /* ASCII BLOOM */
@@ -619,34 +578,6 @@
         width: clamp(150px, 48vw, 188px);
       }
 
-      .flower-frame {
-        top: max(26px, calc(env(safe-area-inset-top) + 10px));
-        right: max(15px, calc(env(safe-area-inset-right) + 9px));
-        bottom: max(26px, calc(env(safe-area-inset-bottom) + 10px));
-        left: max(15px, calc(env(safe-area-inset-left) + 9px));
-        border-radius: 21px;
-      }
-
-      .flower-frame::before {
-        inset: 6px;
-        border-radius: 15px;
-      }
-
-      .flower-frame::after {
-        inset: 11px;
-        border-radius: 11px;
-      }
-
-      .frame-corner {
-        width: 29px;
-        height: 29px;
-      }
-
-      .frame-corner::after {
-        width: 6px;
-        height: 6px;
-      }
-
       #asciiBloomCanvas {
         filter: blur(8px) brightness(1.45) saturate(1.55);
         opacity: 0;
@@ -714,13 +645,6 @@
 
         <section class="scene experience" id="experience"
           aria-label="Полноэкранный цветок в ASCII-графике">
-
-          <div class="flower-frame" aria-hidden="true">
-            <span class="frame-corner top-left"></span>
-            <span class="frame-corner top-right"></span>
-            <span class="frame-corner bottom-left"></span>
-            <span class="frame-corner bottom-right"></span>
-          </div>
 
           <canvas id="asciiBloomCanvas" aria-hidden="true"></canvas>
           <canvas id="asciiCanvas" aria-label="Цветок в ASCII-графике"></canvas>
@@ -811,7 +735,7 @@
 
       columns: 120,
       maxAsciiCells: 4200,
-      fps: 60,
+      fps: 20,
 
       // Начало затухания за это время до конца видео.
       fadeOutMs: 1800,
@@ -833,7 +757,7 @@
     const bloomCanvas = document.getElementById("asciiBloomCanvas");
     const bloomCtx = bloomCanvas.getContext("2d", { alpha: true });
 
-    const BLOOM_SCALE = 0.9;
+    const BLOOM_SCALE = 0.7;
     const sampleCanvas = document.createElement("canvas");
     const sampleCtx = sampleCanvas.getContext("2d", {
       willReadFrequently: true
@@ -2131,7 +2055,7 @@
     video.load();
 
     console.info(
-      "Flower card build: 28 — gothic frame, single return button, automatic fade-out"
+      "Flower card build: 29 — frameless design, single return button, automatic fade-out"
     );
 
     console.info("Flower video URL:", video.src);
